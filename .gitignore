@@ -6,3 +6,6 @@ dist/
 .superpowers/
 *.log
 .DS_Store
+server/uploads/products/*
+server/uploads/seed/*
+!server/uploads/products/.gitkeep

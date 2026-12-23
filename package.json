@@ -11,7 +11,8 @@
     "migrate": "npm run migrate -w server",
     "seed": "npm run seed -w server",
     "build": "npm run build -w client",
-    "start": "npm run start -w server"
+    "start": "npm run start -w server",
+    "test": "node --test server/tests/*.test.js"
   },
   "engines": { "node": ">=20" },
   "devDependencies": { "concurrently": "^9.1.0" }
