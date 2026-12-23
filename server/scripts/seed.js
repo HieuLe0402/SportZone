@@ -371,8 +371,8 @@ try {
   }
 
   // 5. Seed sample orders (only if orders table is empty)
-  const [{ total: existingOrders }] = await pool.query('SELECT COUNT(*) AS total FROM orders');
-  if (existingOrders === 0) {
+  const [orderCountRows] = await pool.query('SELECT COUNT(*) AS total FROM orders');
+  if (Number(orderCountRows[0]?.total || 0) === 0) {
     const adminId = userIds['admin@sportshop.vn'];
     const cus1Id = userIds['customer@sportshop.vn'];
     const cus2Id = userIds['customer2@sportshop.vn'];
