@@ -14,7 +14,6 @@ export function AuthProvider({ children }) {
       .me()
       .then(setUser)
       .catch((err) => {
-        // chỉ xoá token khi server nói rõ token không hợp lệ; lỗi mạng/503 giữ nguyên để thử lại
         if (err.response?.status === 401) localStorage.removeItem(TOKEN_KEY);
       })
       .finally(() => setLoading(false));
@@ -27,12 +26,21 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (input) => accept(await authApi.login(input)), [accept]);
   const register = useCallback(async (input) => accept(await authApi.register(input)), [accept]);
+  const updateProfile = useCallback(async (input) => {
+    const updated = await authApi.updateProfile(input);
+    setUser(updated);
+    return updated;
+  }, []);
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     setUser(null);
   }, []);
 
-  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, loading, isAdmin: user?.role === 'admin', login, register, updateProfile, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {
