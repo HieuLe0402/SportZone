@@ -10,4 +10,7 @@ export const authController = {
   async me(req, res) {
     res.json({ user: await authService.me(req.user.id) });
   },
+  async updateProfile(req, res) {
+    res.json({ user: await authService.updateProfile(req.user.id, req.body) });
+  },
 };
