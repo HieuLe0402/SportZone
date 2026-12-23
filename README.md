@@ -1,69 +1,108 @@
-# Base React + Express + MySQL
+# SportZone — Website Quản Lý Bán Trang Thiết Bị & Thời Trang Thể Thao
 
-Bộ khung dự án: **React (Vite)** + **Node.js Express** + **MySQL (`mysql2`)**. Không dùng Docker, MySQL chạy local và kết nối qua `server/.env`.
+Ứng dụng web full-stack quản lý và bán trang thiết bị, giày dép và thời trang thể thao, xây dựng trên bộ khung **React (Vite) + Node.js Express + MySQL (`mysql2`)**.
 
-## Yêu cầu
+---
+
+## 1. Kiến trúc & Công nghệ
+
+- **Frontend:** React 18 (Vite), React Router 6, Axios
+- **Backend:** Node.js (≥ 20) + Express (ESM), `zod` (validation), JWT + `bcryptjs`
+- **Database:** MySQL 8+ sử dụng `mysql2` (SQL thuần tham số `?`, không ORM)
+
+### Thư viện thêm ngoài base & lý do
+| Thư viện | Nơi dùng | Lý do |
+|---|---|---|
+| `multer` | `server` | Hỗ trợ Admin tải lên ảnh sản phẩm lưu trữ nội bộ (`server/uploads/products`) |
+| `tailwindcss` + `@tailwindcss/vite` | `client` | Xây dựng giao diện cửa hàng & trang quản trị responsive, đồng nhất, dễ đọc |
+| `lucide-react` | `client` | Bộ icon nhẹ, sắc nét cho thanh điều hướng, giỏ hàng, biểu mẫu, bảng quản trị |
+| `recharts` | `client` | Vẽ biểu đồ doanh thu 14 ngày & phân bố trạng thái đơn hàng tại Dashboard Admin |
+
+### Phần lõi giữ nguyên từ base
+- `server/src/config/env.js`, `server/src/config/db.js`
+- `server/scripts/migrate.js`, `server/src/utils/AppError.js`, `server/src/utils/asyncHandler.js`
+- `server/src/middlewares/validate.js`, `errorHandler.js`, `notFound.js`
+- `server/src/middlewares/auth.js` (giữ nguyên `requireAuth`, bổ sung `optionalAuth` cho route xem sản phẩm công khai)
+- `client/src/api/http.js`, `client/src/context/AuthContext.jsx` (bổ sung `updateProfile`, `isAdmin`)
+- Đã xoá module mẫu `items` sau khi hoàn thiện các module nghiệp vụ chính.
+
+---
+
+## 2. Yêu cầu môi trường & Cài đặt
+
 - Node.js ≥ 20
-- MySQL 8+ đang chạy trên máy, và một **database rỗng** đã tạo sẵn, ví dụ:
+- MySQL 8+ đang chạy trên máy, đã tạo sẵn database rỗng:
   ```sql
-  CREATE DATABASE base_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  CREATE DATABASE sport_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
   ```
 
-## Chạy lần đầu
+### Các bước chạy lần đầu
 ```bash
-npm install                      # cài cả client và server (npm workspaces)
-cp server/.env.example server/.env   # Windows PowerShell: Copy-Item server/.env.example server/.env
-# mở server/.env: điền DB_PORT / DB_USER / DB_PASSWORD / DB_NAME và JWT_SECRET (chuỗi dài ngẫu nhiên)
-npm run migrate                  # tạo bảng
-npm run seed                     # (tuỳ chọn) user demo@example.com / Demo@12345 + vài item
-npm run dev                      # server :4000 + client :5173
-```
-Mở http://localhost:5173. Kiểm tra server và DB: http://localhost:4000/api/health.
+# 1. Cài đặt dependencies cho cả server và client
+npm install
 
-## Lệnh
-| Lệnh | Việc |
+# 2. Tạo file cấu hình môi trường (Windows PowerShell)
+Copy-Item server/.env.example server/.env
+# Mở server/.env, điền DB_USER, DB_PASSWORD, DB_NAME=sport_shop và JWT_SECRET (chuỗi ngẫu nhiên dài)
+
+# 3. Chạy migration tạo bảng
+npm run migrate
+
+# 4. Nạp dữ liệu mẫu (tài khoản demo, danh mục, hãng, 10 sản phẩm + biến thể, đơn hàng mẫu)
+npm run seed
+
+# 5. Chạy đồng thời server (:4000) và client (:5173)
+npm run dev
+```
+
+Truy cập:
+- Giao diện web: http://localhost:5173
+- Kiểm tra API & kết nối DB: http://localhost:4000/api/health
+
+### Các lệnh khác
+| Lệnh | Công dụng |
 |---|---|
-| `npm run dev` | chạy cả server và client |
-| `npm run dev:server` / `dev:client` | chạy riêng từng phần |
-| `npm run migrate` | áp dụng các file `server/migrations/*.sql` chưa chạy |
-| `npm run seed` | tạo dữ liệu mẫu (chạy lại không lỗi) |
-| `npm run build` | build client vào `client/dist` |
-| `npm run start` | chạy server (không watch) |
+| `npm run dev` | Chạy đồng thời backend và frontend |
+| `npm run migrate` | Chạy các file SQL migration chưa áp dụng trong `server/migrations/` |
+| `npm run seed` | Tạo dữ liệu mẫu (chạy lại nhiều lần không lỗi) |
+| `npm run build` | Build production frontend ra `client/dist` |
+| `npm run start` | Chạy server chế độ thường |
+| `npm test` | Chạy kiểm thử backend (`node --test`) |
 
-## Cấu trúc
-```
-server/
-  migrations/        file SQL đánh số 001_, 002_ ... chạy theo thứ tự
-  scripts/           migrate.js, seed.js
-  src/
-    config/          env.js (đọc + kiểm tra biến), db.js (pool mysql2)
-    middlewares/     auth (JWT), validate (zod), errorHandler, notFound
-    modules/<tên>/   routes → controller → service → repository (+ schema zod)
-client/
-  src/api/           axios (http.js gắn token, tự về /login khi 401)
-  src/context/       AuthContext
-  src/pages/         Login, Register, Dashboard, Items
-```
+---
 
-## API
-Lỗi luôn có dạng `{ "error": { "code", "message", "details"? } }`.
+## 3. Tài khoản demo (chỉ dùng cho môi trường học tập)
 
-| Method | Đường dẫn | Ghi chú |
-|---|---|---|
-| GET | `/api/health` | 200, hoặc 503 `DB_UNAVAILABLE` |
-| POST | `/api/auth/register` | `{email, password(8–72), name}` → 201 `{user, token}` |
-| POST | `/api/auth/login` | `{email, password}` → `{user, token}` |
-| GET | `/api/auth/me` | cần `Authorization: Bearer <token>` |
-| GET | `/api/items?page=1&limit=10` | `{data, page, limit, total}`, `limit` tối đa 100 |
-| POST/GET/PATCH/DELETE | `/api/items[/:id]` | chỉ thao tác trên item của chính mình |
+| Vai trò | Email | Mật khẩu | Ghi chú |
+|---|---|---|---|
+| **Admin** | `admin@sportshop.vn` | `Admin@12345` | Quản trị danh mục, hãng, sản phẩm/biến thể, đơn hàng, thống kê, khoá tài khoản |
+| **Customer 1** | `customer@sportshop.vn` | `Customer@12345` | Có sẵn SĐT, địa chỉ mặc định, 1 sản phẩm trong giỏ và lịch sử đơn hàng |
+| **Customer 2** | `customer2@sportshop.vn` | `Customer@12345` | Dùng kiểm chứng quyền sở hữu (không xem/huỷ được đơn của Customer 1) |
+| **Locked User** | `locked@sportshop.vn` | `Locked@12345` | Tài khoản bị khoá (`is_active = 0`) để kiểm chứng middleware `requireActiveUser` |
 
-## Thêm module mới
-1. Thêm `server/migrations/00N_<tên>.sql`, chạy `npm run migrate`.
-2. Sao chép `server/src/modules/items/` thành module mới, đổi tên bảng/trường, schema zod.
-3. Mount router trong `server/src/app.js`: `app.use('/api/<tên>', <tên>Routes)`.
-4. Thêm file `client/src/api/<tên>.js` và trang trong `client/src/pages/`, khai báo route ở `App.jsx`.
+---
 
-## Lưu ý
-- `JWT_SECRET` bắt buộc; thiếu thì server không khởi động.
-- Mật khẩu tối đa 72 ký tự (giới hạn của bcrypt).
-- Không commit `server/.env`.
+## 4. Tính năng chính & Kịch bản Demo (Mục 5.4)
+
+### Tính năng chính: **Luồng Mua hàng & Thanh toán (Checkout Transaction)**
+Luồng nghiệp vụ trung tâm giúp khách hàng chọn biến thể sản phẩm thể thao (Size/Màu sắc/Trọng lượng), quản lý giỏ hàng và đặt hàng qua **MySQL Transaction**:
+1. Đăng nhập tài khoản `customer@sportshop.vn`.
+2. Trên trang chủ `/`, lọc hoặc tìm kiếm sản phẩm, bấm vào chi tiết `/products/:id`, chọn Size/Màu và số lượng → bấm **Thêm vào giỏ** (hoặc **Mua ngay**).
+3. Vào `/cart` kiểm tra số lượng → bấm **Tiến hành đặt hàng** sang `/checkout`.
+4. Xác nhận thông tin giao hàng, chọn phương thức thanh toán (`COD` hoặc `Chuyển khoản`), bấm **Xác nhận đặt hàng**.
+5. Hệ thống chạy Transaction: khoá dòng tồn kho (`FOR UPDATE`), kiểm tra đủ hàng, tính tổng tiền ở server, tạo `orders` + `order_items`, trừ `stock` ở `product_variants`, ghi `order_status_logs`, xoá `cart_items` → chuyển sang chi tiết đơn `/orders/:id?placed=1`.
+
+### Kịch bản kiểm thử lỗi (Demo ít nhất 3 tình huống lỗi)
+1. **Bấm đúp / gửi trùng đơn hàng:** Nút "Xác nhận đặt hàng" tự khoá khi đang gửi và API dùng `idempotency_key` (`UNIQUE(user_id, idempotency_key)`) → không tạo 2 đơn hàng trùng.
+2. **Đặt vượt tồn kho hoặc sản phẩm hết hàng:** Ví dụ chọn biến thể `XL - Trắng` của *Áo Thun Chạy Bộ Dri-FIT Pro* (`stock = 0`) hoặc đặt vượt số tồn của *Bộ Tạ Tay 15kg* (`stock = 2`) → Transaction rollback hoàn toàn, trả `409 INSUFFICIENT_STOCK` và giữ nguyên dữ liệu giỏ/tồn kho.
+3. **Vi phạm quyền / Tài khoản bị khoá / Sai vai trò:**
+   - Gọi API giỏ hàng/đơn hàng không có token → `401 UNAUTHORIZED`.
+   - Customer gọi API `/api/admin/stats` hoặc tạo/sửa/xoá sản phẩm → `403 FORBIDDEN` (`requireRole`).
+   - Customer 2 gọi `GET /api/orders/:id` hoặc `PATCH /api/orders/:id/cancel` đơn của Customer 1 → `403 FORBIDDEN`.
+   - Tài khoản `locked@sportshop.vn` đăng nhập hoặc gọi API được bảo vệ → `403 ACCOUNT_LOCKED` (`requireActiveUser`).
+
+---
+
+## 5. Tài liệu thiết kế
+- Sơ đồ ERD: [docs/erd.png](docs/erd.png)
+- Tài liệu API chi tiết: [docs/api.md](docs/api.md)
