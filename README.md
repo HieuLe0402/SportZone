@@ -90,8 +90,10 @@ Luồng nghiệp vụ trung tâm giúp khách hàng chọn biến thể sản ph
 1. Đăng nhập tài khoản `customer@sportshop.vn`.
 2. Trên trang chủ `/`, lọc hoặc tìm kiếm sản phẩm, bấm vào chi tiết `/products/:id`, chọn Size/Màu và số lượng → bấm **Thêm vào giỏ** (hoặc **Mua ngay**).
 3. Vào `/cart` kiểm tra số lượng → bấm **Tiến hành đặt hàng** sang `/checkout`.
-4. Xác nhận thông tin giao hàng, chọn phương thức thanh toán (`COD` hoặc `Chuyển khoản`), bấm **Xác nhận đặt hàng**.
-5. Hệ thống chạy Transaction: khoá dòng tồn kho (`FOR UPDATE`), kiểm tra đủ hàng, tính tổng tiền ở server, tạo `orders` + `order_items`, trừ `stock` ở `product_variants`, ghi `order_status_logs`, xoá `cart_items` → chuyển sang chi tiết đơn `/orders/:id?placed=1`.
+4. Xác nhận thông tin giao hàng, chọn phương thức thanh toán (`COD` hoặc `Chuyển khoản / Quét mã QR`), bấm **Xác nhận đặt hàng**.
+5. Hệ thống chạy Transaction: khoá dòng tồn kho (`FOR UPDATE`), kiểm tra đủ hàng, tính tổng tiền ở server, tạo `orders` + `order_items`, trừ `stock` ở `product_variants`, ghi `order_status_logs`, xoá `cart_items`:
+   - Nếu chọn **COD** → chuyển sang chi tiết đơn `/orders/:id?placed=1`.
+   - Nếu chọn **Chuyển khoản / Quét mã QR** → chuyển thẳng sang cổng thanh toán QR `/orders/:id/payment` (hiển thị mã QR, số tiền, mã đơn hàng, đồng hồ đếm ngược 10 phút, hướng dẫn chuyển khoản và nút **Tôi đã chuyển khoản — Xem đơn hàng**).
 
 ### Kịch bản kiểm thử lỗi (Demo ít nhất 3 tình huống lỗi)
 1. **Bấm đúp / gửi trùng đơn hàng:** Nút "Xác nhận đặt hàng" tự khoá khi đang gửi và API dùng `idempotency_key` (`UNIQUE(user_id, idempotency_key)`) → không tạo 2 đơn hàng trùng.
@@ -101,6 +103,27 @@ Luồng nghiệp vụ trung tâm giúp khách hàng chọn biến thể sản ph
    - Customer gọi API `/api/admin/stats` hoặc tạo/sửa/xoá sản phẩm → `403 FORBIDDEN` (`requireRole`).
    - Customer 2 gọi `GET /api/orders/:id` hoặc `PATCH /api/orders/:id/cancel` đơn của Customer 1 → `403 FORBIDDEN`.
    - Tài khoản `locked@sportshop.vn` đăng nhập hoặc gọi API được bảo vệ → `403 ACCOUNT_LOCKED` (`requireActiveUser`).
+
+### Lệnh `curl.exe` mẫu kiểm thử nhanh khi demo (Windows PowerShell)
+*(Đảm bảo server đang chạy ở `http://localhost:4000`)*
+```powershell
+# 1. Không có token -> 401 UNAUTHORIZED
+curl.exe -i http://localhost:4000/api/orders
+
+# 2. Tài khoản bị khoá đăng nhập -> 403 ACCOUNT_LOCKED
+curl.exe -i -X POST http://localhost:4000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"locked@sportshop.vn\",\"password\":\"Locked@12345\"}"
+
+# 3. Lấy token Customer 1 và thử gọi API Admin -> 403 FORBIDDEN
+$cus = (curl.exe -s -X POST http://localhost:4000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"customer@sportshop.vn\",\"password\":\"Customer@12345\"}" | ConvertFrom-Json).token
+curl.exe -i http://localhost:4000/api/admin/stats -H "Authorization: Bearer $cus"
+
+# 4. Customer 2 xem đơn hàng của Customer 1 -> 403 FORBIDDEN
+$cus2 = (curl.exe -s -X POST http://localhost:4000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"customer2@sportshop.vn\",\"password\":\"Customer@12345\"}" | ConvertFrom-Json).token
+curl.exe -i http://localhost:4000/api/orders/3 -H "Authorization: Bearer $cus2"
+
+# 5. Đặt vượt tồn kho (transaction rollback) -> 409 INSUFFICIENT_STOCK
+curl.exe -i -X POST http://localhost:4000/api/orders -H "Authorization: Bearer $cus" -H "Content-Type: application/json" -d "{\"receiver_name\":\"Demo\",\"receiver_phone\":\"0912345678\",\"shipping_address\":\"Ha Noi\",\"payment_method\":\"cod\",\"mode\":\"buy_now\",\"items\":[{\"variant_id\":1,\"quantity\":99}]}"
+```
 
 ---
 
