@@ -1,35 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Layers, Pencil, Plus, Search, Trash2, Upload, X } from 'lucide-react';
+import { Layers, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { categoriesApi } from '../../api/categories.js';
 import { brandsApi } from '../../api/brands.js';
 import { productsApi } from '../../api/products.js';
-import { uploadsApi } from '../../api/admin.js';
 import { errorMessage } from '../../api/http.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { formatVnd, PRODUCT_TYPE_LABELS } from '../../utils/format.js';
 import Pagination from '../../components/Pagination.jsx';
 import ConfirmModal from '../../components/ConfirmModal.jsx';
 import { EmptyState, ErrorBanner, LoadingSpinner } from '../../components/StatusStates.jsx';
+import ProductFormModal from './ProductFormModal.jsx';
+import ProductVariantsModal from './ProductVariantsModal.jsx';
 
 const LIMIT = 10;
-
-const EMPTY_PRODUCT = {
-  category_id: '',
-  brand_id: '',
-  name: '',
-  product_type: 'apparel',
-  gender: 'unisex',
-  short_description: '',
-  description: '',
-  thumbnail_url: '',
-  base_price: '',
-  is_featured: false,
-  is_active: true,
-  initial_sku: '',
-  initial_size: 'M',
-  initial_color: 'Đen',
-  initial_stock: '10',
-};
 
 export default function AdminProducts() {
   const toast = useToast();
@@ -45,20 +28,9 @@ export default function AdminProducts() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Product modal
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
-  const [form, setForm] = useState(EMPTY_PRODUCT);
-  const [formError, setFormError] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-
-  // Variants modal
   const [variantProduct, setVariantProduct] = useState(null);
-  const [variantForm, setVariantForm] = useState({ sku: '', size: '', color: '', price: '', stock: '' });
-  const [variantSaving, setVariantSaving] = useState(false);
-
-  // Delete confirm
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -96,159 +68,21 @@ export default function AdminProducts() {
 
   const openCreate = () => {
     setEditingProduct(null);
-    setForm({
-      ...EMPTY_PRODUCT,
-      category_id: categories[0]?.id ? String(categories[0].id) : '',
-      brand_id: brands[0]?.id ? String(brands[0].id) : '',
-    });
-    setFormError('');
     setModalOpen(true);
   };
 
   const openEdit = async (p) => {
     try {
-      const detail = await productsApi.get(p.id);
-      setEditingProduct(detail);
-      setForm({
-        ...EMPTY_PRODUCT,
-        category_id: String(detail.category_id),
-        brand_id: String(detail.brand_id),
-        name: detail.name,
-        product_type: detail.product_type,
-        gender: detail.gender,
-        short_description: detail.short_description || '',
-        description: detail.description || '',
-        thumbnail_url: detail.thumbnail_url || '',
-        base_price: String(detail.base_price),
-        is_featured: detail.is_featured,
-        is_active: detail.is_active,
-      });
-      setFormError('');
+      setEditingProduct(await productsApi.get(p.id));
       setModalOpen(true);
     } catch (err) {
       toast.error(errorMessage(err));
     }
   };
 
-  const handleUploadImage = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    try {
-      const res = await uploadsApi.uploadImage(file);
-      setForm((prev) => ({ ...prev, thumbnail_url: res.url }));
-      toast.success('Đã tải ảnh lên máy chủ');
-    } catch (err) {
-      toast.error(errorMessage(err));
-    } finally {
-      setUploading(false);
-    }
-  };
-
-  const handleSubmitProduct = async (e) => {
-    e.preventDefault();
-    setFormError('');
-    setSaving(true);
-    try {
-      const payload = {
-        category_id: Number(form.category_id),
-        brand_id: Number(form.brand_id),
-        name: form.name.trim(),
-        product_type: form.product_type,
-        gender: form.gender,
-        short_description: form.short_description.trim() || null,
-        description: form.description.trim() || null,
-        thumbnail_url: form.thumbnail_url.trim() || null,
-        base_price: Number(form.base_price),
-        is_featured: form.is_featured,
-        is_active: form.is_active,
-      };
-      if (editingProduct) {
-        await productsApi.update(editingProduct.id, payload);
-        toast.success('Đã cập nhật sản phẩm');
-      } else {
-        payload.variants = [
-          {
-            sku: form.initial_sku.trim() || `SP-${Date.now().toString(36).toUpperCase()}`,
-            size: form.initial_size.trim() || 'Tiêu chuẩn',
-            color: form.initial_color.trim() || 'Mặc định',
-            price: Number(form.base_price),
-            stock: Number(form.initial_stock || 0),
-            is_active: true,
-          },
-        ];
-        await productsApi.create(payload);
-        toast.success('Đã tạo sản phẩm mới');
-      }
-      setModalOpen(false);
-      loadProducts();
-    } catch (err) {
-      setFormError(errorMessage(err));
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const openVariants = async (p) => {
     try {
-      const detail = await productsApi.get(p.id);
-      setVariantProduct(detail);
-      setVariantForm({
-        sku: '',
-        size: '',
-        color: '',
-        price: String(detail.base_price),
-        stock: '10',
-      });
-    } catch (err) {
-      toast.error(errorMessage(err));
-    }
-  };
-
-  const handleAddVariant = async (e) => {
-    e.preventDefault();
-    if (!variantProduct) return;
-    setVariantSaving(true);
-    try {
-      await productsApi.createVariant(variantProduct.id, {
-        sku: variantForm.sku.trim(),
-        size: variantForm.size.trim(),
-        color: variantForm.color.trim(),
-        price: Number(variantForm.price),
-        stock: Number(variantForm.stock),
-        is_active: true,
-      });
-      toast.success('Đã thêm biến thể');
-      const detail = await productsApi.get(variantProduct.id);
-      setVariantProduct(detail);
-      setVariantForm({ sku: '', size: '', color: '', price: String(detail.base_price), stock: '10' });
-      loadProducts();
-    } catch (err) {
-      toast.error(errorMessage(err));
-    } finally {
-      setVariantSaving(false);
-    }
-  };
-
-  const handleQuickStock = async (v, nextStock) => {
-    if (nextStock < 0) return;
-    try {
-      await productsApi.updateVariant(variantProduct.id, v.id, { stock: nextStock });
-      const detail = await productsApi.get(variantProduct.id);
-      setVariantProduct(detail);
-      loadProducts();
-    } catch (err) {
-      toast.error(errorMessage(err));
-    }
-  };
-
-  const handleDeleteVariant = async (v) => {
-    try {
-      await productsApi.removeVariant(variantProduct.id, v.id);
-      toast.success('Đã xoá biến thể');
-      const detail = await productsApi.get(variantProduct.id);
-      setVariantProduct(detail);
-      loadProducts();
+      setVariantProduct(await productsApi.get(p.id));
     } catch (err) {
       toast.error(errorMessage(err));
     }
@@ -364,7 +198,7 @@ export default function AdminProducts() {
                   <tr key={p.id}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-900">
+                        <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
                           {p.thumbnail_url && <img src={p.thumbnail_url} alt={p.name} className="h-full w-full object-cover" />}
                         </div>
                         <div>
@@ -426,325 +260,26 @@ export default function AdminProducts() {
         </div>
       )}
 
-      {/* Modal Thêm / Sửa sản phẩm */}
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-lg font-extrabold text-slate-900">
-                {editingProduct ? 'Cập nhật sản phẩm' : 'Thêm sản phẩm mới'}
-              </h2>
-              <button onClick={() => setModalOpen(false)} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+      <ProductFormModal
+        open={modalOpen}
+        product={editingProduct}
+        categories={categories}
+        brands={brands}
+        onClose={() => setModalOpen(false)}
+        onSaved={() => {
+          setModalOpen(false);
+          loadProducts();
+        }}
+      />
 
-            <form onSubmit={handleSubmitProduct} className="mt-4 space-y-4">
-              <ErrorBanner message={formError} />
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">Tên sản phẩm *</label>
-                  <input
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    required
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">Giá gốc (VND) *</label>
-                  <input
-                    type="number"
-                    min={1000}
-                    value={form.base_price}
-                    onChange={(e) => setForm({ ...form, base_price: e.target.value })}
-                    required
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">Danh mục *</label>
-                  <select
-                    value={form.category_id}
-                    onChange={(e) => setForm({ ...form, category_id: e.target.value })}
-                    required
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                  >
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">Thương hiệu *</label>
-                  <select
-                    value={form.brand_id}
-                    onChange={(e) => setForm({ ...form, brand_id: e.target.value })}
-                    required
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                  >
-                    {brands.map((b) => (
-                      <option key={b.id} value={b.id}>
-                        {b.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">Loại sản phẩm</label>
-                  <select
-                    value={form.product_type}
-                    onChange={(e) => setForm({ ...form, product_type: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                  >
-                    <option value="apparel">Thời trang</option>
-                    <option value="footwear">Giày thể thao</option>
-                    <option value="equipment">Trang thiết bị</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">Giới tính</label>
-                  <select
-                    value={form.gender}
-                    onChange={(e) => setForm({ ...form, gender: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                  >
-                    <option value="unisex">Unisex</option>
-                    <option value="men">Nam</option>
-                    <option value="women">Nữ</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Upload ảnh sản phẩm */}
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Ảnh sản phẩm (Upload hoặc dán URL)</label>
-                <div className="flex flex-wrap items-center gap-3">
-                  <input
-                    value={form.thumbnail_url}
-                    onChange={(e) => setForm({ ...form, thumbnail_url: e.target.value })}
-                    placeholder="/uploads/products/..."
-                    className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                  />
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">
-                    <Upload className="h-4 w-4" />
-                    {uploading ? 'Đang tải...' : 'Tải ảnh'}
-                    <input type="file" accept="image/*" onChange={handleUploadImage} className="hidden" disabled={uploading} />
-                  </label>
-                </div>
-                {form.thumbnail_url && (
-                  <img src={form.thumbnail_url} alt="Preview" className="mt-2 h-24 w-32 rounded-xl border border-slate-200 object-cover" />
-                )}
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Mô tả ngắn</label>
-                <input
-                  value={form.short_description}
-                  onChange={(e) => setForm({ ...form, short_description: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Mô tả chi tiết</label>
-                <textarea
-                  rows={3}
-                  value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-
-              {!editingProduct && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                  <p className="mb-2 text-xs font-bold uppercase text-slate-500">Biến thể đầu tiên</p>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    <input
-                      value={form.initial_sku}
-                      onChange={(e) => setForm({ ...form, initial_sku: e.target.value })}
-                      placeholder="SKU (tự sinh nếu trống)"
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                    />
-                    <input
-                      value={form.initial_size}
-                      onChange={(e) => setForm({ ...form, initial_size: e.target.value })}
-                      placeholder="Size (M, 41...)"
-                      required
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                    />
-                    <input
-                      value={form.initial_color}
-                      onChange={(e) => setForm({ ...form, initial_color: e.target.value })}
-                      placeholder="Màu sắc"
-                      required
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                    />
-                    <input
-                      type="number"
-                      min={0}
-                      value={form.initial_stock}
-                      onChange={(e) => setForm({ ...form, initial_stock: e.target.value })}
-                      placeholder="Tồn kho"
-                      required
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                    />
-                  </div>
-                </div>
-              )}
-
-              <div className="flex flex-wrap gap-4 text-sm">
-                <label className="inline-flex items-center gap-2 font-medium text-slate-700">
-                  <input
-                    type="checkbox"
-                    checked={form.is_featured}
-                    onChange={(e) => setForm({ ...form, is_featured: e.target.checked })}
-                    className="accent-orange-500"
-                  />
-                  Sản phẩm nổi bật
-                </label>
-                <label className="inline-flex items-center gap-2 font-medium text-slate-700">
-                  <input
-                    type="checkbox"
-                    checked={form.is_active}
-                    onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
-                    className="accent-orange-500"
-                  />
-                  Đang mở bán
-                </label>
-              </div>
-
-              <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700"
-                >
-                  Huỷ
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="rounded-xl bg-orange-500 px-5 py-2 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-50"
-                >
-                  {saving ? 'Đang lưu...' : 'Lưu sản phẩm'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Modal Biến thể */}
-      {variantProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 className="text-lg font-extrabold text-slate-900">Biến thể: {variantProduct.name}</h2>
-                <p className="text-xs text-slate-500">Quản lý SKU, size, màu sắc, giá và tồn kho</p>
-              </div>
-              <button onClick={() => setVariantProduct(null)} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleAddVariant} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-6">
-              <input
-                value={variantForm.sku}
-                onChange={(e) => setVariantForm({ ...variantForm, sku: e.target.value })}
-                placeholder="SKU *"
-                required
-                className="rounded-xl border border-slate-300 px-2.5 py-2 text-xs sm:col-span-2"
-              />
-              <input
-                value={variantForm.size}
-                onChange={(e) => setVariantForm({ ...variantForm, size: e.target.value })}
-                placeholder="Size *"
-                required
-                className="rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
-              />
-              <input
-                value={variantForm.color}
-                onChange={(e) => setVariantForm({ ...variantForm, color: e.target.value })}
-                placeholder="Màu *"
-                required
-                className="rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
-              />
-              <input
-                type="number"
-                min={1000}
-                value={variantForm.price}
-                onChange={(e) => setVariantForm({ ...variantForm, price: e.target.value })}
-                placeholder="Giá *"
-                required
-                className="rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
-              />
-              <div className="flex gap-1">
-                <input
-                  type="number"
-                  min={0}
-                  value={variantForm.stock}
-                  onChange={(e) => setVariantForm({ ...variantForm, stock: e.target.value })}
-                  placeholder="Kho *"
-                  required
-                  className="w-16 rounded-xl border border-slate-300 px-2 py-2 text-xs"
-                />
-                <button
-                  type="submit"
-                  disabled={variantSaving}
-                  className="flex-1 rounded-xl bg-orange-500 px-2.5 py-2 text-xs font-bold text-white hover:bg-orange-600"
-                >
-                  Thêm
-                </button>
-              </div>
-            </form>
-
-            <div className="mt-4 divide-y divide-slate-100">
-              {(variantProduct.variants || []).map((v) => (
-                <div key={v.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-                  <div>
-                    <p className="font-bold text-slate-900">
-                      {v.size} · {v.color}
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      SKU: {v.sku} · Giá: {formatVnd(v.price)}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-slate-500">Kho:</span>
-                    <button
-                      type="button"
-                      onClick={() => handleQuickStock(v, v.stock - 1)}
-                      className="rounded-lg border border-slate-200 px-2 py-0.5 text-xs font-bold"
-                    >
-                      -
-                    </button>
-                    <span className="w-8 text-center font-bold">{v.stock}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleQuickStock(v, v.stock + 1)}
-                      className="rounded-lg border border-slate-200 px-2 py-0.5 text-xs font-bold"
-                    >
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteVariant(v)}
-                      className="ml-2 rounded-lg p-1.5 text-rose-500 hover:bg-rose-50"
-                      title="Xoá biến thể"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      <ProductVariantsModal
+        product={variantProduct}
+        onClose={() => setVariantProduct(null)}
+        onChanged={(detail) => {
+          setVariantProduct(detail);
+          loadProducts();
+        }}
+      />
 
       <ConfirmModal
         open={Boolean(deleteTarget)}
