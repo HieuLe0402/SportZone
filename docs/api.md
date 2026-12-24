@@ -33,7 +33,7 @@ Mọi endpoint đều có tiền tố `/api`.
 | Method | Đường dẫn | Quyền | Mô tả |
 |---|---|---|---|
 | GET | `/api/health` | Public | Kiểm tra trạng thái server & MySQL (`200` hoặc `503 DB_UNAVAILABLE`) |
-| POST | `/api/auth/register` | Public | Đăng ký tài khoản `customer` (`{ email, password, name, phone?, default_address? }`) → `201 { user, token }` |
+| POST | `/api/auth/register` | Public | Đăng ký tài khoản `customer` (`{ email, password, name, phone?, default_address? }`) → `201 { user, token }`. Mật khẩu 8–72 ký tự, **bắt buộc có ít nhất 1 chữ in hoa và 1 ký tự đặc biệt**, sai trả `400 VALIDATION_ERROR` kèm `details` |
 | POST | `/api/auth/login` | Public | Đăng nhập (`{ email, password }`) → `200 { user, token }` (`403` nếu bị khoá) |
 | GET | `/api/auth/me` | Auth + Active | Lấy thông tin tài khoản hiện tại → `200 { user }` |
 | PATCH | `/api/auth/me` | Auth + Active | Cập nhật `name`, `phone`, `default_address` → `200 { user }` |

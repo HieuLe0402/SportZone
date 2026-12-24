@@ -40,7 +40,7 @@ test('401 khi gọi API bảo vệ mà không có token', async () => {
   }
 });
 
-test('400 VALIDATION_ERROR khi body không hợp lệ qua zod', async () => {
+test('400 VALIDATION_ERROR khi body không hợp lệ qua zod (bao gồm thiếu chữ hoa / ký tự đặc biệt)', async () => {
   const srv = await startTestServer();
   try {
     const res = await fetch(`${srv.baseUrl}/api/auth/register`, {
@@ -52,6 +52,16 @@ test('400 VALIDATION_ERROR khi body không hợp lệ qua zod', async () => {
     const body = await res.json();
     assert.equal(body.error.code, 'VALIDATION_ERROR');
     assert.ok(Array.isArray(body.error.details) && body.error.details.length > 0);
+
+    const weakPwRes = await fetch(`${srv.baseUrl}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'newuser@example.com', password: 'password123', name: 'Test User' }),
+    });
+    assert.equal(weakPwRes.status, 400);
+    const weakBody = await weakPwRes.json();
+    assert.equal(weakBody.error.code, 'VALIDATION_ERROR');
+    assert.ok(weakBody.error.details.some((d) => d.path === 'body.password'));
   } finally {
     await srv.close();
   }
