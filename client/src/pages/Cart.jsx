@@ -95,7 +95,7 @@ export default function Cart() {
               key={item.variant_id}
               className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center"
             >
-              <Link to={`/products/${item.product_id}`} className="h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-slate-900">
+              <Link to={`/products/${item.product_id}`} className="h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-slate-100">
                 {item.thumbnail_url && (
                   <img src={item.thumbnail_url} alt={item.product_name} className="h-full w-full object-cover" />
                 )}

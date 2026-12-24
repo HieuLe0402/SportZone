@@ -111,7 +111,7 @@ export default function OrderDetail() {
             <div className="mt-4 divide-y divide-slate-100">
               {order.items.map((it) => (
                 <div key={it.id} className="flex items-center gap-4 py-3.5">
-                  <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-900">
+                  <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
                     {it.thumbnail_url && (
                       <img src={it.thumbnail_url} alt={it.product_name_snapshot} className="h-full w-full object-cover" />
                     )}

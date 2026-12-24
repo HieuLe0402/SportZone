@@ -9,7 +9,7 @@ export default function ProductCard({ product }) {
       to={`/products/${product.id}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
+      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
         {product.thumbnail_url ? (
           <img
             src={product.thumbnail_url}

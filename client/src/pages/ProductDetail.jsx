@@ -106,7 +106,7 @@ export default function ProductDetail() {
 
       <div className="grid grid-cols-1 gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs lg:grid-cols-12 lg:p-8">
         <div className="lg:col-span-5">
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
             {product.thumbnail_url ? (
               <img src={product.thumbnail_url} alt={product.name} className="h-full w-full object-cover" />
             ) : (

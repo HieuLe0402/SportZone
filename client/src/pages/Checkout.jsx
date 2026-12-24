@@ -279,7 +279,7 @@ export default function Checkout() {
             <div className="mt-4 max-h-80 space-y-3 overflow-y-auto pr-1">
               {checkoutItems.map((it) => (
                 <div key={it.variant_id} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-2.5">
-                  <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-900">
+                  <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
                     {it.thumbnail_url && (
                       <img src={it.thumbnail_url} alt={it.product_name} className="h-full w-full object-cover" />
                     )}

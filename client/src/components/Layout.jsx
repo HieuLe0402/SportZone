@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Dumbbell, ShoppingBag, Package, LayoutDashboard, User, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import Footer from './Footer.jsx';
 
 export default function Layout() {
   const { user, isAdmin, logout } = useAuth();
@@ -188,11 +189,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        <div className="mx-auto max-w-7xl px-4">
-          <strong className="text-slate-700">SportZone</strong> — Website quản lý &amp; bán trang thiết bị, thời trang thể thao
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
