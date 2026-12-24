@@ -112,8 +112,13 @@ export default function Checkout() {
       };
       const res = await ordersApi.create(payload);
       if (!isBuyNow) await refreshCart().catch(() => {});
-      toast.success('Đặt hàng thành công!');
-      navigate(`/orders/${res.order.id}?placed=1`, { replace: true });
+      if (form.payment_method === 'bank_transfer') {
+        toast.success('Đã tạo đơn hàng! Vui lòng quét mã QR để thanh toán.');
+        navigate(`/orders/${res.order.id}/payment`, { replace: true });
+      } else {
+        toast.success('Đặt hàng thành công!');
+        navigate(`/orders/${res.order.id}?placed=1`, { replace: true });
+      }
     } catch (err) {
       setError(errorMessage(err));
       idempotencyKeyRef.current = makeKey();
@@ -262,10 +267,10 @@ export default function Checkout() {
                 />
                 <div>
                   <div className="flex items-center gap-1.5 font-bold text-slate-900">
-                    <CreditCard className="h-4 w-4 text-sky-600" />
-                    Chuyển khoản
+                    <CreditCard className="h-4 w-4 text-[#a50064]" />
+                    Chuyển khoản / Quét mã QR
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">Chuyển khoản nhanh kèm mã đơn hàng.</p>
+                  <p className="mt-0.5 text-xs text-slate-500">Hiện mã QR (MoMo / Ngân hàng) &amp; số tiền ngay sau khi bấm đặt hàng.</p>
                 </div>
               </label>
             </div>

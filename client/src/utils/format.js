@@ -32,5 +32,5 @@ export const ORDER_STATUS_META = {
 
 export const PAYMENT_METHOD_LABELS = {
   cod: 'Thanh toán khi nhận hàng (COD)',
-  bank_transfer: 'Chuyển khoản ngân hàng',
+  bank_transfer: 'Chuyển khoản / Quét mã QR (MoMo / Ngân hàng)',
 };

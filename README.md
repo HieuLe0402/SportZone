@@ -17,6 +17,7 @@
 | `tailwindcss` + `@tailwindcss/vite` | `client` | Xây dựng giao diện cửa hàng & trang quản trị responsive, đồng nhất, dễ đọc |
 | `lucide-react` | `client` | Bộ icon nhẹ, sắc nét cho thanh điều hướng, giỏ hàng, biểu mẫu, bảng quản trị |
 | `recharts` | `client` | Vẽ biểu đồ doanh thu 14 ngày & phân bố trạng thái đơn hàng tại Dashboard Admin |
+| `qrcode.react` | `client` | Sinh mã QR thanh toán chuyển khoản trực tiếp (SVG) kèm mã đơn và số tiền ngay tại trình duyệt |
 
 ### Phần lõi giữ nguyên từ base
 - `server/src/config/env.js`, `server/src/config/db.js`

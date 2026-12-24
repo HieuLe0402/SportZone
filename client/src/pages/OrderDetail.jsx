@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Clock, MapPin, Phone, User, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Clock, MapPin, Phone, QrCode, User, XCircle } from 'lucide-react';
 import { ordersApi } from '../api/orders.js';
 import { errorMessage } from '../api/http.js';
 import { useToast } from '../context/ToastContext.jsx';
@@ -12,6 +12,7 @@ export default function OrderDetail() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const placedSuccess = searchParams.get('placed') === '1';
+  const paidPending = searchParams.get('paid_pending') === '1';
   const toast = useToast();
 
   const [order, setOrder] = useState(null);
@@ -68,16 +69,27 @@ export default function OrderDetail() {
         <Link to="/orders" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-orange-600">
           <ArrowLeft className="h-4 w-4" /> Quay lại đơn hàng của tôi
         </Link>
-        {order.status === 'pending' && (
-          <button
-            type="button"
-            onClick={() => setCancelOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100"
-          >
-            <XCircle className="h-4 w-4" />
-            Huỷ đơn hàng
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {order.payment_method === 'bank_transfer' && order.status === 'pending' && (
+            <Link
+              to={`/orders/${order.id}/payment`}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#a50064] px-4 py-2 text-sm font-bold text-white shadow-xs hover:opacity-90"
+            >
+              <QrCode className="h-4 w-4" />
+              Thanh toán QR ngay
+            </Link>
+          )}
+          {order.status === 'pending' && (
+            <button
+              type="button"
+              onClick={() => setCancelOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100"
+            >
+              <XCircle className="h-4 w-4" />
+              Huỷ đơn hàng
+            </button>
+          )}
+        </div>
       </div>
 
       {placedSuccess && (
@@ -88,6 +100,7 @@ export default function OrderDetail() {
               <h2 className="text-lg font-extrabold">Đặt hàng thành công!</h2>
               <p className="text-sm text-emerald-800">
                 Mã đơn hàng <strong className="font-mono">{order.order_code}</strong> đã được ghi nhận và trừ tồn kho.
+                {paidPending && ' Cửa hàng đã nhận thông báo chuyển khoản của bạn và sẽ xác nhận sớm nhất.'}
               </p>
             </div>
           </div>

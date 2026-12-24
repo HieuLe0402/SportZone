@@ -8,6 +8,7 @@ import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
 import Orders from './pages/Orders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
+import OrderPayment from './pages/OrderPayment.jsx';
 import Profile from './pages/Profile.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
@@ -23,6 +24,11 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
+      {/* Trang cổng thanh toán QR độc lập (giống MoMo) */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/orders/:id/payment" element={<OrderPayment />} />
+      </Route>
 
       <Route element={<Layout />}>
         {/* Public storefront */}
