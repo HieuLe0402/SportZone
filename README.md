@@ -48,7 +48,7 @@ Copy-Item server/.env.example server/.env
 # 3. Chạy migration tạo bảng
 npm run migrate
 
-# 4. Nạp dữ liệu mẫu (tài khoản demo, danh mục, hãng, 10 sản phẩm + biến thể, đơn hàng mẫu)
+# 4. Nạp dữ liệu mẫu (tài khoản demo, danh mục, hãng, 16 sản phẩm + biến thể ảnh thật, đơn hàng mẫu)
 npm run seed
 
 # 5. Chạy đồng thời server (:4000) và client (:5173)

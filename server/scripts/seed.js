@@ -14,7 +14,7 @@ const ACCOUNTS = [
     role: 'admin',
     isActive: 1,
     phone: '0901000001',
-    defaultAddress: 'Số 10 Nguyễn Trãi, Thanh Xuân, Hà Nội',
+    defaultAddress: 'Số 31 Lê Văn Lương, Thanh Xuân, Hà Nội',
   },
   {
     email: 'customer@sportshop.vn',
@@ -46,16 +46,16 @@ const ACCOUNTS = [
 ];
 
 const CATEGORIES = [
-  { name: 'Áo & Quần Thể Thao', slug: 'ao-quan-the-thao', description: 'Áo tập gym, chạy bộ, quần short thoáng khí co giãn 4 chiều' },
-  { name: 'Giày Thể Thao', slug: 'giay-the-thao', description: 'Giày chạy bộ, giày training và giày sân đa năng' },
+  { name: 'Áo & Quần Thể Thao', slug: 'ao-quan-the-thao', description: 'Áo thun chạy bộ, áo polo, hoodie, quần short và legging co giãn 4 chiều' },
+  { name: 'Giày Thể Thao', slug: 'giay-the-thao', description: 'Giày chạy bộ, giày sân cầu lông và giày đá bóng sân cỏ nhân tạo' },
   { name: 'Dụng Cụ Tập Gym', slug: 'dung-cu-tap-gym', description: 'Tạ tay, dây kháng lực, thảm tập yoga và phụ kiện phòng tập' },
-  { name: 'Cầu Lông & Tennis', slug: 'cau-long-tennis', description: 'Vợt cầu lông carbon, ống cầu, bao vợt và quấn cán' },
-  { name: 'Bóng Đá & Phụ Kiện', slug: 'bong-da-phu-kien', description: 'Bóng thi đấu, găng tay thủ môn, tất thể thao chống trượt' },
+  { name: 'Cầu Lông & Pickleball', slug: 'cau-long-tennis', description: 'Vợt cầu lông carbon, vợt pickleball, ống cầu và phụ kiện sân đấu' },
+  { name: 'Bóng Đá & Phụ Kiện', slug: 'bong-da-phu-kien', description: 'Bóng thi đấu, túi trống thể thao, găng tay và phụ kiện tập luyện' },
 ];
 
 const BRANDS = [
   { name: 'Nike', slug: 'nike', country: 'Mỹ', description: 'Thương hiệu thể thao hiệu năng cao hàng đầu thế giới' },
-  { name: 'Adidas', slug: 'adidas', country: 'Đức', description: 'Trang phục và giày thể thao công nghệ hiện đại' },
+  { name: 'Adidas', slug: 'adidas', country: 'Đức', description: 'Trang phục, bóng đá và giày thể thao công nghệ hiện đại' },
   { name: 'Yonex', slug: 'yonex', country: 'Nhật Bản', description: 'Chuyên gia dụng cụ cầu lông và tennis chuyên nghiệp' },
   { name: 'Lining', slug: 'lining', country: 'Trung Quốc', description: 'Trang thiết bị thể thao bền bỉ, tối ưu chi phí' },
   { name: 'Decathlon', slug: 'decathlon', country: 'Pháp', description: 'Thiết bị tập luyện đa môn cho mọi người' },
@@ -73,7 +73,6 @@ const PRODUCTS = [
     description: 'Thiết kế công thái học với sợi polyester tái chế cao cấp, đường may phẳng giảm ma sát khi chạy đường dài hoặc tập cường độ cao.',
     basePrice: 490000,
     isFeatured: 1,
-    svg: { bg: '#0F172A', accent: '#38BDF8', tag: 'APPAREL', icon: 'shirt' },
     variants: [
       { sku: 'NK-DRI-S-BLK', size: 'S', color: 'Đen', price: 490000, stock: 18 },
       { sku: 'NK-DRI-M-BLK', size: 'M', color: 'Đen', price: 490000, stock: 25 },
@@ -83,19 +82,18 @@ const PRODUCTS = [
   },
   {
     slug: 'quan-short-tap-gym-2-lop',
-    name: 'Quần Short Tập Gym 2 Lớp Flex',
+    name: 'Quần Short Tập Gym & Chạy Bộ Flex',
     categorySlug: 'ao-quan-the-thao',
     brandSlug: 'adidas',
     productType: 'apparel',
     gender: 'men',
-    shortDescription: 'Lớp lót bó cơ bên trong chống lộ, túi khoá kéo đựng điện thoại an toàn.',
-    description: 'Phù hợp cho tập tạ, HIIT và chạy bộ. Cạp chun co giãn chắc chắn cùng lỗ thoáng khí laser hai bên hông.',
+    shortDescription: 'Co giãn thoáng khí, cạp chun chắc chắn cùng túi khoá kéo đựng điện thoại an toàn.',
+    description: 'Phù hợp cho tập tạ, HIIT, bóng đá và chạy bộ. Vải dệt nhanh khô giúp vận động thoải mái suốt cả buổi tập.',
     basePrice: 450000,
     isFeatured: 1,
-    svg: { bg: '#1E293B', accent: '#F97316', tag: 'GYM WEAR', icon: 'shorts' },
     variants: [
-      { sku: 'AD-SH-M-BLK', size: 'M', color: 'Đen', price: 450000, stock: 20 },
-      { sku: 'AD-SH-L-GRY', size: 'L', color: 'Xám Than', price: 450000, stock: 16 },
+      { sku: 'AD-SH-M-BLK', size: 'M', color: 'Trắng/Cam', price: 450000, stock: 20 },
+      { sku: 'AD-SH-L-GRY', size: 'L', color: 'Đen', price: 450000, stock: 16 },
       { sku: 'AD-SH-XL-BLK', size: 'XL', color: 'Đen', price: 450000, stock: 4 },
     ],
   },
@@ -107,13 +105,63 @@ const PRODUCTS = [
     productType: 'apparel',
     gender: 'women',
     shortDescription: 'Cản gió nhẹ, trượt nước mưa phùn, có mũ trùm gọn nhẹ khi chạy ngoài trời.',
-    description: 'Form dáng trẻ trung với dải phản quang ở tay áo hỗ trợ chạy bộ buổi tối an toàn.',
+    description: 'Form dáng trẻ trung với lớp lót lưới thoáng khí hỗ trợ chạy bộ buổi sáng hoặc buổi tối an toàn.',
     basePrice: 980000,
     isFeatured: 0,
-    svg: { bg: '#0F766E', accent: '#99F6E4', tag: 'OUTERWEAR', icon: 'jacket' },
     variants: [
-      { sku: 'NK-WR-S-MNT', size: 'S', color: 'Xanh Bạc Hà', price: 980000, stock: 10 },
+      { sku: 'NK-WR-S-MNT', size: 'S', color: 'Đen/Trắng', price: 980000, stock: 10 },
       { sku: 'NK-WR-M-BLK', size: 'M', color: 'Đen', price: 980000, stock: 12 },
+    ],
+  },
+  {
+    slug: 'ao-polo-the-thao-active',
+    name: 'Áo Polo Thể Thao Thoáng Khí Active',
+    categorySlug: 'ao-quan-the-thao',
+    brandSlug: 'lining',
+    productType: 'apparel',
+    gender: 'men',
+    shortDescription: 'Form thể thao thanh lịch cho Tennis, Pickleball, Golf và vận động hàng ngày.',
+    description: 'Chất liệu vải pique công nghệ AT-Dry giúp thoát ẩm nhanh, giữ form áo phẳng phiu không nhăn.',
+    basePrice: 590000,
+    isFeatured: 1,
+    variants: [
+      { sku: 'LN-PL-M-NVY', size: 'M', color: 'Xanh Navy', price: 590000, stock: 15 },
+      { sku: 'LN-PL-L-NVY', size: 'L', color: 'Xanh Navy', price: 590000, stock: 12 },
+      { sku: 'LN-PL-XL-WHT', size: 'XL', color: 'Trắng', price: 590000, stock: 8 },
+    ],
+  },
+  {
+    slug: 'quan-legging-tap-yoga-nu',
+    name: 'Quần Legging Cạp Cao Tập Yoga & Pilates Nữ',
+    categorySlug: 'ao-quan-the-thao',
+    brandSlug: 'adidas',
+    productType: 'apparel',
+    gender: 'women',
+    shortDescription: 'Cạp cao ôm bụng tôn dáng, chất vải mịn co giãn 4 chiều không hằn.',
+    description: 'Thiết kế không đường may mặt trước chống lộ, phù hợp Yoga, Pilates, Gym và chạy bộ.',
+    basePrice: 650000,
+    isFeatured: 1,
+    variants: [
+      { sku: 'AD-LG-S-GRY', size: 'S', color: 'Xám Than', price: 650000, stock: 14 },
+      { sku: 'AD-LG-M-GRY', size: 'M', color: 'Xám Than', price: 650000, stock: 18 },
+      { sku: 'AD-LG-L-BLK', size: 'L', color: 'Đen', price: 650000, stock: 9 },
+    ],
+  },
+  {
+    slug: 'ao-ni-hoodie-training',
+    name: 'Áo Khoác Nỉ Hoodie Training Essential',
+    categorySlug: 'ao-quan-the-thao',
+    brandSlug: 'nike',
+    productType: 'apparel',
+    gender: 'unisex',
+    shortDescription: 'Nỉ bông nhẹ giữ ấm tốt trước và sau buổi tập, khoá kéo toàn thân tiện lợi.',
+    description: 'Chất liệu cotton pha polyester mềm mại, túi hai bên có khoá kéo an toàn.',
+    basePrice: 1190000,
+    isFeatured: 0,
+    variants: [
+      { sku: 'NK-HD-M-GRY', size: 'M', color: 'Xám Melange', price: 1190000, stock: 11 },
+      { sku: 'NK-HD-L-GRY', size: 'L', color: 'Xám Melange', price: 1190000, stock: 9 },
+      { sku: 'NK-HD-XL-BLK', size: 'XL', color: 'Đen', price: 1190000, stock: 5 },
     ],
   },
   {
@@ -127,10 +175,9 @@ const PRODUCTS = [
     description: 'Thân giày lưới kỹ thuật thoáng khí giúp đôi chân luôn khô ráo trong các buổi chạy 5km–21km.',
     basePrice: 2450000,
     isFeatured: 1,
-    svg: { bg: '#1D4ED8', accent: '#FBBF24', tag: 'RUNNING', icon: 'shoe' },
     variants: [
       { sku: 'NK-PEG-40-WHT', size: '40', color: 'Trắng/Cam', price: 2450000, stock: 9 },
-      { sku: 'NK-PEG-41-BLK', size: '41', color: 'Đen/Xanh', price: 2450000, stock: 15 },
+      { sku: 'NK-PEG-41-BLK', size: '41', color: 'Trắng/Cam', price: 2450000, stock: 15 },
       { sku: 'NK-PEG-42-BLK', size: '42', color: 'Đen/Xanh', price: 2450000, stock: 7 },
       { sku: 'NK-PEG-43-WHT', size: '43', color: 'Trắng/Cam', price: 2490000, stock: 3 },
     ],
@@ -142,15 +189,31 @@ const PRODUCTS = [
     brandSlug: 'yonex',
     productType: 'footwear',
     gender: 'unisex',
-    shortDescription: 'Đế non-marking chống trượt sân thảm, đệm gót giảm chấn khi bật nhảy.',
+    shortDescription: 'Đế chống trượt sân thảm, đệm gót giảm chấn khi bật nhảy đập cầu.',
     description: 'Ôm gọn cổ chân hạn chế lật cổ chân khi di chuyển ngang tốc độ cao.',
     basePrice: 1650000,
     isFeatured: 1,
-    svg: { bg: '#7C2D12', accent: '#FB923C', tag: 'COURT', icon: 'shoe' },
     variants: [
-      { sku: 'YN-CB-39-RED', size: '39', color: 'Đỏ/Trắng', price: 1650000, stock: 11 },
-      { sku: 'YN-CB-41-BLU', size: '41', color: 'Xanh Dương', price: 1650000, stock: 14 },
-      { sku: 'YN-CB-42-BLU', size: '42', color: 'Xanh Dương', price: 1650000, stock: 6 },
+      { sku: 'YN-CB-39-RED', size: '39', color: 'Trắng/Đen', price: 1650000, stock: 11 },
+      { sku: 'YN-CB-41-BLU', size: '41', color: 'Trắng/Xanh', price: 1650000, stock: 14 },
+      { sku: 'YN-CB-42-BLU', size: '42', color: 'Trắng/Xanh', price: 1650000, stock: 6 },
+    ],
+  },
+  {
+    slug: 'giay-da-bong-san-co-nhan-tao',
+    name: 'Giày Đá Bóng Đinh TF Sân Cỏ Nhân Tạo Predator',
+    categorySlug: 'giay-the-thao',
+    brandSlug: 'adidas',
+    productType: 'footwear',
+    gender: 'men',
+    shortDescription: 'Đinh dăm TF bám sân cỏ nhân tạo kể cả trời mưa, mũi giày da tổng hợp êm chân.',
+    description: 'Hỗ trợ kiểm soát bóng tốt và tăng tốc bứt phá trên mặt sân 5–7 người.',
+    basePrice: 1490000,
+    isFeatured: 1,
+    variants: [
+      { sku: 'AD-TF-40-ORG', size: '40', color: 'Cam Neon/Đen', price: 1490000, stock: 12 },
+      { sku: 'AD-TF-41-ORG', size: '41', color: 'Cam Neon/Đen', price: 1490000, stock: 16 },
+      { sku: 'AD-TF-42-ORG', size: '42', color: 'Cam Neon/Đen', price: 1490000, stock: 8 },
     ],
   },
   {
@@ -164,7 +227,6 @@ const PRODUCTS = [
     description: 'Thiết kế đầu lục giác giúp tạ không bị lăn khi đặt xuống sàn, lý tưởng tập tại nhà.',
     basePrice: 380000,
     isFeatured: 1,
-    svg: { bg: '#334155', accent: '#34D399', tag: 'STRENGTH', icon: 'dumbbell' },
     variants: [
       { sku: 'DC-HEX-5KG-BLK', size: '5kg x 2', color: 'Đen', price: 380000, stock: 22 },
       { sku: 'DC-HEX-10KG-BLK', size: '10kg x 2', color: 'Đen', price: 690000, stock: 12 },
@@ -182,27 +244,9 @@ const PRODUCTS = [
     description: 'Chất liệu TPE thân thiện môi trường, không mùi nhựa, tặng kèm dây đeo tiện mang theo.',
     basePrice: 320000,
     isFeatured: 0,
-    svg: { bg: '#4C1D95', accent: '#C4B5FD', tag: 'YOGA', icon: 'mat' },
     variants: [
       { sku: 'DC-MAT-8MM-NVY', size: '183x61cm (8mm)', color: 'Xanh Navy', price: 320000, stock: 30 },
       { sku: 'DC-MAT-8MM-PRP', size: '183x61cm (8mm)', color: 'Tím Pastel', price: 320000, stock: 15 },
-    ],
-  },
-  {
-    slug: 'vot-cau-long-astrox-strike',
-    name: 'Vợt Cầu Lông Carbon Astrox Strike 4U',
-    categorySlug: 'cau-long-tennis',
-    brandSlug: 'yonex',
-    productType: 'equipment',
-    gender: 'unisex',
-    shortDescription: 'Khung vợt sợi carbon toàn phần, nặng đầu nhẹ hỗ trợ đập cầu uy lực.',
-    description: 'Đã căng sẵn lưới tiêu chuẩn 10.5kg và tặng kèm quấn cán chống mồ hôi.',
-    basePrice: 1890000,
-    isFeatured: 1,
-    svg: { bg: '#111827', accent: '#EF4444', tag: 'BADMINTON', icon: 'racket' },
-    variants: [
-      { sku: 'YN-AS-4U-RED', size: '4U (83g)', color: 'Đen/Đỏ', price: 1890000, stock: 10 },
-      { sku: 'YN-AS-3U-BLU', size: '3U (88g)', color: 'Đen/Xanh', price: 1950000, stock: 5 },
     ],
   },
   {
@@ -216,9 +260,40 @@ const PRODUCTS = [
     description: 'Tập luyện mọi nhóm cơ tại nhà hoặc khi đi công tác với chất liệu cao su tự nhiên bền dai.',
     basePrice: 290000,
     isFeatured: 0,
-    svg: { bg: '#065F46', accent: '#FCD34D', tag: 'RESISTANCE', icon: 'band' },
     variants: [
       { sku: 'LN-BND-SET5-MLT', size: 'Bộ 5 dây', color: 'Nhiều màu', price: 290000, stock: 28 },
+    ],
+  },
+  {
+    slug: 'vot-cau-long-astrox-strike',
+    name: 'Vợt Cầu Lông Carbon Astrox Strike 4U',
+    categorySlug: 'cau-long-tennis',
+    brandSlug: 'yonex',
+    productType: 'equipment',
+    gender: 'unisex',
+    shortDescription: 'Khung vợt sợi carbon toàn phần, nặng đầu nhẹ hỗ trợ đập cầu uy lực.',
+    description: 'Đã căng sẵn lưới tiêu chuẩn 10.5kg và tặng kèm quấn cán chống mồ hôi.',
+    basePrice: 1890000,
+    isFeatured: 1,
+    variants: [
+      { sku: 'YN-AS-4U-RED', size: '4U (83g)', color: 'Đen/Đỏ', price: 1890000, stock: 10 },
+      { sku: 'YN-AS-3U-BLU', size: '3U (88g)', color: 'Đen/Xanh', price: 1950000, stock: 5 },
+    ],
+  },
+  {
+    slug: 'vot-pickleball-carbon-pro',
+    name: 'Vợt Pickleball Carbon T700 Pro Kèm 2 Bóng',
+    categorySlug: 'cau-long-tennis',
+    brandSlug: 'lining',
+    productType: 'equipment',
+    gender: 'unisex',
+    shortDescription: 'Mặt vợt sợi carbon nhám T700 tạo xoáy cực tốt, lõi tổ ong 16mm kiểm soát bóng ổn định.',
+    description: 'Bộ sản phẩm kèm 2 bóng thi đấu ngoài trời và bao đựng chống sốc.',
+    basePrice: 1590000,
+    isFeatured: 1,
+    variants: [
+      { sku: 'LN-PKB-16MM-ORG', size: '16mm (225g)', color: 'Đen/Cam', price: 1590000, stock: 14 },
+      { sku: 'LN-PKB-14MM-BLK', size: '14mm (215g)', color: 'Đen/Vàng', price: 1490000, stock: 9 },
     ],
   },
   {
@@ -232,42 +307,28 @@ const PRODUCTS = [
     description: 'Đạt kích thước và trọng lượng chuẩn thi đấu phong trào, đi kèm kim bơm và lưới đựng.',
     basePrice: 540000,
     isFeatured: 1,
-    svg: { bg: '#1E3A8A', accent: '#60A5FA', tag: 'FOOTBALL', icon: 'ball' },
     variants: [
       { sku: 'AD-FB-S5-WHT', size: 'Size 5', color: 'Trắng/Xanh', price: 540000, stock: 19 },
       { sku: 'AD-FB-S4-ORG', size: 'Size 4', color: 'Cam/Đen', price: 490000, stock: 8 },
     ],
   },
+  {
+    slug: 'tui-trong-the-thao-training',
+    name: 'Túi Trống Thể Thao Chống Thấm 35L',
+    categorySlug: 'bong-da-phu-kien',
+    brandSlug: 'nike',
+    productType: 'equipment',
+    gender: 'unisex',
+    shortDescription: 'Có ngăn đựng giày riêng biệt thoáng khí, chất liệu chống thấm nước nhẹ.',
+    description: 'Dung tích 35L rộng rãi đựng đủ giày, quần áo, bình nước và khăn tập cho cả ngày.',
+    basePrice: 680000,
+    isFeatured: 0,
+    variants: [
+      { sku: 'NK-BAG-35L-BLK', size: '35 Lít', color: 'Đen/Xám', price: 680000, stock: 17 },
+      { sku: 'NK-BAG-45L-NVY', size: '45 Lít', color: 'Xanh Navy', price: 780000, stock: 7 },
+    ],
+  },
 ];
-
-function buildProductSvg({ bg, accent, tag, icon }, title) {
-  const safeTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 28);
-  const shapes = {
-    shirt: `<path d="M150 95 L185 80 L215 80 L250 95 L275 130 L248 150 L232 135 L232 230 L168 230 L168 135 L152 150 L125 130 Z" fill="${accent}" opacity="0.92"/>`,
-    shorts: `<path d="M148 95 L252 95 L268 215 L215 215 L200 155 L185 215 L132 215 Z" fill="${accent}" opacity="0.92"/>`,
-    jacket: `<path d="M145 92 L182 78 L218 78 L255 92 L278 155 L250 165 L234 128 L234 232 L166 232 L166 128 L150 165 L122 155 Z" fill="${accent}" opacity="0.92"/><line x1="200" y1="84" x2="200" y2="232" stroke="${bg}" stroke-width="4"/>`,
-    shoe: `<path d="M120 190 Q145 135 190 135 L220 165 Q255 168 282 185 Q286 205 268 210 L125 210 Q112 206 120 190 Z" fill="${accent}" opacity="0.95"/><rect x="118" y="206" width="164" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>`,
-    dumbbell: `<rect x="135" y="148" width="130" height="16" rx="8" fill="#E2E8F0"/><rect x="112" y="116" width="32" height="80" rx="8" fill="${accent}"/><rect x="256" y="116" width="32" height="80" rx="8" fill="${accent}"/>`,
-    mat: `<rect x="122" y="115" width="156" height="92" rx="14" fill="${accent}" opacity="0.88"/><circle cx="148" cy="161" r="22" fill="${bg}" opacity="0.45"/><circle cx="148" cy="161" r="10" fill="#FFFFFF" opacity="0.7"/>`,
-    racket: `<ellipse cx="200" cy="132" rx="46" ry="58" fill="none" stroke="${accent}" stroke-width="10"/><line x1="200" y1="190" x2="200" y2="245" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><line x1="168" y1="115" x2="232" y2="115" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2"/><line x1="162" y1="145" x2="238" y2="145" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2"/><line x1="200" y1="80" x2="200" y2="184" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2"/>`,
-    band: `<rect x="126" y="120" width="148" height="22" rx="11" fill="${accent}"/><rect x="138" y="154" width="124" height="22" rx="11" fill="#FFFFFF" opacity="0.85"/><rect x="150" y="188" width="100" height="22" rx="11" fill="${accent}" opacity="0.75"/>`,
-    ball: `<circle cx="200" cy="156" r="62" fill="#FFFFFF" opacity="0.95"/><polygon points="200,126 226,145 216,176 184,176 174,145" fill="${bg}"/><circle cx="200" cy="156" r="62" fill="none" stroke="${accent}" stroke-width="6"/>`,
-  };
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${bg}"/>
-      <stop offset="100%" stop-color="#020617"/>
-    </linearGradient>
-  </defs>
-  <rect width="400" height="300" fill="url(#g)"/>
-  <circle cx="335" cy="50" r="80" fill="${accent}" opacity="0.12"/>
-  <rect x="24" y="22" width="106" height="26" rx="13" fill="${accent}" opacity="0.22"/>
-  <text x="77" y="39" fill="${accent}" font-family="system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">${tag}</text>
-  ${shapes[icon] || shapes.shirt}
-  <text x="200" y="274" fill="#E2E8F0" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">${safeTitle}</text>
-</svg>`;
-}
 
 let pool;
 try {
@@ -296,6 +357,11 @@ try {
     const [existing] = await pool.query('SELECT id FROM categories WHERE slug = ?', [cat.slug]);
     if (existing.length > 0) {
       categoryIds[cat.slug] = existing[0].id;
+      await pool.query('UPDATE categories SET name = ?, description = ? WHERE id = ?', [
+        cat.name,
+        cat.description,
+        existing[0].id,
+      ]);
     } else {
       const [res] = await pool.query('INSERT INTO categories (name, slug, description) VALUES (?, ?, ?)', [
         cat.name,
@@ -323,17 +389,16 @@ try {
     }
   }
 
-  // 4. Seed products, SVG images & variants
+  // 4. Seed products & variants (dùng ảnh thật .jpg trong server/uploads/seed)
   const variantIdsBySku = {};
   for (const prod of PRODUCTS) {
-    const imgFile = `${prod.slug}.svg`;
-    await fs.writeFile(path.join(seedImgDir, imgFile), buildProductSvg(prod.svg, prod.name), 'utf8');
-    const thumbnailUrl = `/uploads/seed/${imgFile}`;
+    const thumbnailUrl = `/uploads/seed/${prod.slug}.jpg`;
 
     let productId;
     const [existingProd] = await pool.query('SELECT id FROM products WHERE slug = ?', [prod.slug]);
     if (existingProd.length > 0) {
       productId = existingProd[0].id;
+      await pool.query('UPDATE products SET thumbnail_url = ? WHERE id = ?', [thumbnailUrl, productId]);
     } else {
       const [res] = await pool.query(
         `INSERT INTO products
@@ -388,7 +453,7 @@ try {
         status: 'completed',
         daysAgo: 5,
         items: [
-          { sku: 'NK-PEG-41-BLK', name: 'Giày Chạy Bộ Pegasus Velocity', label: '41 - Đen/Xanh', price: 2450000, qty: 1 },
+          { sku: 'NK-PEG-41-BLK', name: 'Giày Chạy Bộ Pegasus Velocity', label: '41 - Trắng/Cam', price: 2450000, qty: 1 },
           { sku: 'NK-DRI-M-BLK', name: 'Áo Thun Chạy Bộ Dri-FIT Pro', label: 'M - Đen', price: 490000, qty: 2 },
         ],
       },
@@ -403,7 +468,7 @@ try {
         daysAgo: 2,
         items: [
           { sku: 'YN-AS-4U-RED', name: 'Vợt Cầu Lông Carbon Astrox Strike 4U', label: '4U (83g) - Đen/Đỏ', price: 1890000, qty: 1 },
-          { sku: 'YN-CB-41-BLU', name: 'Giày Cầu Lông Sân Trong Nhà Court Blade', label: '41 - Xanh Dương', price: 1650000, qty: 1 },
+          { sku: 'YN-CB-41-BLU', name: 'Giày Cầu Lông Sân Trong Nhà Court Blade', label: '41 - Trắng/Xanh', price: 1650000, qty: 1 },
         ],
       },
       {
@@ -452,14 +517,13 @@ try {
       }
     }
 
-    // Seed 1 cart item for customer@sportshop.vn so cart badge is visible immediately
     await pool.query(
       'INSERT IGNORE INTO cart_items (user_id, variant_id, quantity) VALUES (?, ?, ?)',
       [cus1Id, variantIdsBySku['AD-SH-M-BLK'], 1],
     );
   }
 
-  console.log('seed: hoàn tất dữ liệu mẫu SportShop (admin@sportshop.vn / Admin@12345, customer@sportshop.vn / Customer@12345)');
+  console.log(`seed: hoàn tất ${PRODUCTS.length} sản phẩm với ảnh thật và tài khoản demo`);
 } catch (err) {
   console.error(`[seed] thất bại: ${err.message || err.code || String(err)}`);
   process.exitCode = 1;
